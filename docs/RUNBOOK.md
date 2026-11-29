@@ -95,7 +95,7 @@ topo a linha `base <sha>` do commit em que foi conferido.
 Refresh (logo após a tag de cada release):
 
 ```bash
-npx -y gitnexus@1.6.12 analyze --skip-agents-md
+npx -y gitnexus@1.6.12 analyze --skip-fts --skip-agents-md
 ```
 
 Conferir cada seção contra o tree real, corrigir o que o release moveu e
