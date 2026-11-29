@@ -4,8 +4,10 @@
 
 - [x] Corrigir `Dockerfile.ci` → `Dockerfile` em CONTRIBUTING e RUNBOOK
   (ERRO::GOVERNANCA::001).
-  - **Verificação:** `grep -rn "Dockerfile.ci" docs/ doc/` → 0 hits; tabela de
-    Commands executável em host com Docker.
+  - **Verificação:** `grep -rn "Dockerfile.ci" docs/` → 0 hits; tabela de
+    Commands executável em host com Docker. As 2 menções restantes em `doc/`
+    (ADR 0027 e a nota de adaptação do `doc/gitops/README.md`) são registro
+    histórico e ficam — `doc/` é upstream e não instrui comando.
   - **Validação:** nenhum arquivo de código/build no diff; GitOps Guard verde.
 
 ## P1 (mapa vivo)
