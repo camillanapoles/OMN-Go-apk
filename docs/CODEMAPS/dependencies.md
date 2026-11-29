@@ -24,15 +24,15 @@ local/initial/offline_asset_downloader.sh.
 |---|---|---|
 | test.yml (upstream) | push/PR → master | gate: Dockerfile target test |
 | fork-ci.yml (fork) | push + PR | Quality Gate ∥ APK Build (o run do PR é o único build da SHA) |
-| fork-sync.yml (fork) | weekly + dispatch | upstream ff → PR (PAT FORK_SYNC_TOKEN) |
-| promote.yml (fork) | corrente de PRs | arena/* → cnmfs/dev → staging → main, sem mão |
+| fork-sync.yml (fork) | weekly + dispatch | upstream ff → PR omn-go/sync → staging (PAT FORK_SYNC_TOKEN) |
+| promote.yml (fork) | push em cnmfs/dev e staging | arena/* → cnmfs/dev → staging → main, sem mão |
 | gitops-guard.yml (fork) | cada PR | política de branch de origem dos rulesets |
-| governance.yml (fork) | PR de ruleset | aplica os rulesets de doc/gitops/rulesets |
+| governance.yml (fork) | landing em cnmfs/dev, staging ou main | aplica os rulesets de doc/gitops/rulesets |
 | cleanup-branches.yml (fork) | push em main | varre arena/* cujo trabalho chegou |
 | release.yml (fork) | manual, -f issue | spec gate → tag v<ver>-f.N → build → Release (7 assets) |
 | android-gomobile-release.yml (fork, "Build OMN-Go") | tag v* | APK assinado + desktop, GitHub Release |
 | sync-gitlab.yml | disabled on fork | upstream GitLab mirror |
-Build: Dockerfile.base+Dockerfile (local e CI, um grafo).
+Build: Dockerfile (local e CI, um grafo; local/build.sh usa os mesmos stages).
 Cache: type=gha scopes omngo/omngo-test, mode=max, export-only-on-dev
 (10 GB pool self-eviction). Signing: repo secrets (fork keystore
 ~/keystores/omngo-fork outside repo); F-Droid re-signs with own key.

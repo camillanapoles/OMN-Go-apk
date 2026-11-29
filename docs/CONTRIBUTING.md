@@ -33,7 +33,10 @@ Nada mergeia sem os checks; ninguém aprova no circuito.
 1. Spec com critérios verificáveis (M==N) → sem critérios, sem branch.
 2. Branch de trabalho a partir de `main` (as sessões usam `arena/<id>`).
 3. Push → CI gateia → vermelho? corrige NO branch e repete.
-4. PR → `merge/sync-cnmfs` (staging) → `main` pela automação (Promote); o merge do PR é merge commit, sem `--auto`.
+4. PR → `cnmfs/dev` (a Fork CI auto-mergeia `arena/*` pelo job merge-arena)
+   ou direto → `merge/sync-cnmfs` (staging; o caminho destes ciclos). Da
+   staging, a automação (Promote) segue para `main`. O merge do PR de
+   trabalho é merge commit, sem `--auto`.
 5. Tag `vYY.MM.S-f.N` só em `main` (sufixo `-f.N` do fork; tags de release
    do upstream pertencem ao upstream).
 
