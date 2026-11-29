@@ -1,6 +1,6 @@
 # Data — SQLite, config, storage layout
 
-<!-- codemap: refreshed 2026-10-04 · base d9f6c82 · scan: manual -->
+<!-- codemap: refreshed 2026-11-19 · base ab06531 · scan: manual -->
 
 ## Storage layout (storage.Layout; Android: Android/media/<appId>/)
 ```
@@ -8,6 +8,7 @@ md/          note sources (*.md; last extension decides note vs file)
 html/        compiled pages (render cache) + assets + db_backup/
 db/          <name>.sqlite (per-database SQLite files)
 omn-go-custom.css|js   user files (created once, never overwritten)
+templates/   note templates (.md drop-in; a file shadows a built-in)
 asset_backups/<prev>/  old version-dependent assets before replacement
 ```
 

@@ -1,6 +1,6 @@
 # OMN-Go-apk — System Architecture
 
-<!-- codemap: refreshed 2026-10-04 · base d9f6c82 · scan: manual -->
+<!-- codemap: refreshed 2026-11-19 · base ab06531 · scan: manual -->
 
 ## Type
 Single app: Go HTTP server + plain-JS embedded frontend, wrapped by an Android
@@ -35,16 +35,23 @@ note `.md` → noteheader.Parse → goldmark render → html cache on disk →
 WebView/browser. Writes go through /api/save → storage. Sync = gitsync over
 SSH, LAN sharing off by default (binds 127.0.0.1).
 
-## GitOps CI/CD (fork layer, added 2026-10-04)
+## GitOps CI/CD (fork layer, refreshed 2026-11-19)
 ```
-upstream/master ──ff──► origin/master (mirror; test.yml gates it)
-origin/dev  (staging)  : Fork CI = Quality Gate ∥ APK Build; ONLY cache exporter
-origin/main (release)  : PR dev→main auto-merge; tag v*-f.N →
-                         android-gomobile-release.yml → signed Release (7 assets)
-fork-sync.yml (weekly) : upstream ff → PR master→main (PAT FORK_SYNC_TOKEN)
-Protection main+dev    : required "Quality Gate"+"APK Build", auto-merge,
-                         strict, enforce_admins=false
-Measured loop          : push→merge 23–40s; post-merge build 22s
+upstream mvbasov master ──ff──► omn-go/sync (fork-sync.yml, weekly) →
+                          PR → merge/sync-cnmfs (staging, auto)
+arena/<id> (sessão)     : PR → cnmfs/dev (auto-merge no job merge-arena da
+                          Fork CI) ou direto → merge/sync-cnmfs (o caminho
+                          destes ciclos); gate = Quality Gate ∥ APK Build
+cnmfs/dev → merge/sync-cnmfs (staging) e staging → main (production):
+                          Promote workflow, sem mão, a cada push
+merge/sync-cnmfs → main (production): Promote workflow, sem mão
+main + Release (manual) : spec gate → tag v<ver>-f.N → Build OMN-Go →
+                          GitHub Release (7 assets)
+fork-sync.yml (weekly)  : upstream ff → PR (PAT FORK_SYNC_TOKEN)
+GitOps Guard            : política de branch de origem em cada PR; rulesets
+                          via governance.yml; Cleanup varre arena/* pós-merge
+Protection              : rulesets em staging e production, GitOps Guard
+                          obrigatório
 ```
 
 ## Key entry points
