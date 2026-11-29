@@ -50,3 +50,12 @@ refresh.
 Nota positiva registrada: o `doc/CODE_MAP.md` upstream TEM guarda de versão
 (regra §6 força atualizar "State of the tree" a cada bump,
 `TestVersionIsTheSameInEachFile`) — o gap é só dos codemaps do fork.
+
+## Ciclo do gate (registro)
+
+O ciclo achou duas menções a `Dockerfile.ci` fora das instruções (tabela de
+CI de `dependencies.md` e linha de build), corrigidas junto com as quatro
+das instruções. As duas menções restantes em `doc/` são registro histórico
+(ADR 0027 e a nota de adaptação do `doc/gitops/README.md`) e ficam, porque
+`doc/` é upstream e não instrui comando. A rotina de refresh dos codemaps
+entrou no RUNBOOK com o momento pós-tag e o comando `npx` exato.
