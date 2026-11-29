@@ -1,6 +1,6 @@
 # Dependencies & Integrations
 
-<!-- codemap: refreshed 2026-10-04 · base d9f6c82 · scan: manual -->
+<!-- codemap: refreshed 2026-11-19 · base ab06531 · scan: manual -->
 
 ## Go (go.mod, module net.basov.omngo, go 1.25; real build = Go 1.26)
 - github.com/yuin/goldmark v1.8.2 (markdown; WithHardWraps, WithUnsafe)
@@ -22,12 +22,17 @@ local/initial/offline_asset_downloader.sh.
 ## CI/CD (GitHub Actions, public repo = free)
 | Workflow | Trigger | Role |
 |---|---|---|
-| test.yml (upstream) | push/PR → master | gate: Dockerfile.ci target test |
-| android-gomobile-release.yml (upstream) | push master/DS, tags v* | signed APK+desktop, Release on tag |
-| fork-ci.yml (fork) | push main/dev/feat…+PR | Quality Gate ∥ APK Build; cache import; dev=only exporter |
-| fork-sync.yml (fork) | weekly + dispatch | upstream ff → PR master→main (PAT FORK_SYNC_TOKEN) |
+| test.yml (upstream) | push/PR → master | gate: Dockerfile target test |
+| fork-ci.yml (fork) | push + PR | Quality Gate ∥ APK Build (o run do PR é o único build da SHA) |
+| fork-sync.yml (fork) | weekly + dispatch | upstream ff → PR (PAT FORK_SYNC_TOKEN) |
+| promote.yml (fork) | corrente de PRs | arena/* → cnmfs/dev → staging → main, sem mão |
+| gitops-guard.yml (fork) | cada PR | política de branch de origem dos rulesets |
+| governance.yml (fork) | PR de ruleset | aplica os rulesets de doc/gitops/rulesets |
+| cleanup-branches.yml (fork) | push em main | varre arena/* cujo trabalho chegou |
+| release.yml (fork) | manual, -f issue | spec gate → tag v<ver>-f.N → build → Release (7 assets) |
+| android-gomobile-release.yml (fork, "Build OMN-Go") | tag v* | APK assinado + desktop, GitHub Release |
 | sync-gitlab.yml | disabled on fork | upstream GitLab mirror |
-Build: Dockerfile.base+Dockerfile (local), Dockerfile.ci (CI, one graph).
+Build: Dockerfile.base+Dockerfile (local e CI, um grafo).
 Cache: type=gha scopes omngo/omngo-test, mode=max, export-only-on-dev
 (10 GB pool self-eviction). Signing: repo secrets (fork keystore
 ~/keystores/omngo-fork outside repo); F-Droid re-signs with own key.

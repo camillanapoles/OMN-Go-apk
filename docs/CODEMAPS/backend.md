@@ -1,6 +1,6 @@
 # Backend — Go server (package app)
 
-<!-- codemap: refreshed 2026-10-04 · base d9f6c82 · scan: manual -->
+<!-- codemap: refreshed 2026-11-19 · base ab06531 · scan: manual -->
 
 ## Routes (server.go · registerRoutes · a.route(path, role, kind, handler))
 ```
@@ -14,6 +14,7 @@ POST /api/upload           admin  → handleUpload (+ UserFileTrees variants)
 POST /api/save             admin  → handleSaveNote
 POST /api/newpage          admin  → handleNewPage
 GET/POST /api/config       admin  → handleConfigGet/Post (configFields table)
+GET  /api/templates        admin  → handleTemplates (note templates, storage)
 POST /api/restart          admin  → handleRestart
 POST /api/sql              admin  → handleSQL (db/sqlite.go, one txn/request)
 POST /api/db/backup        admin  → handleDBBackupCreate   GET backups · POST restore
@@ -36,12 +37,14 @@ GET  /<systemPages>        open|adminPage → pageHandler (page_access.go table)
 | search | search + textmatch (fold table) | search_app.go |
 | files page | files | files_app.go |
 | exchange | exchange | exchange_app.go |
+| templates | storage (Template, ListTemplates) | templates_app.go |
 | status | status | status_app.go |
 | logging | logx (hub → stdout+SSE; levels/tags) | log_app.go |
 
 ## Rules enforced by repocheck tests
 importLayers (pkg layers), fileGroups/layers in app, one writeJSON path,
-no log.Printf, no bare 64-bit atomics, no html/template, route baseline.
+no log.Printf, no bare 64-bit atomics, no html/template, route baseline,
+http guard (nosniff + CSP + login throttle, middleware.go/session.go).
 
 ## Key files
 backend/internal/app/server.go (~340 ln) · handlers_test.go (newTestApp) ·

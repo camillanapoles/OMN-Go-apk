@@ -1,6 +1,6 @@
 # Frontend — embedded plain-JS (no build step)
 
-<!-- codemap: refreshed 2026-10-04 · base d9f6c82 · scan: manual -->
+<!-- codemap: refreshed 2026-11-19 · base ab06531 · scan: manual -->
 
 ## Sources
 - backend/frontend/templates/ → server-side page fragments (never extracted)
@@ -21,7 +21,8 @@ omn-go-custom.js (user, last), omn-go-custom.css.
 
 ## Page scripts (loaded only by their template)
 config_page.html → omn-go-config.js · editor.html → omn-go-editor.js (ES5-ish
-`var`) · status → omn-go-status.js · logs → omn-go-logs.js ·
+`var`; toolbar de 16 botões de design + caixa de templates) ·
+status → omn-go-status.js · logs → omn-go-logs.js ·
 search/bookmark/sync → lazy via omnLazyActions (sync, bookmark, search).
 
 ## Patterns

@@ -65,7 +65,7 @@ release anterior (mesma key).
 
 ## Segredos (Actions)
 
-<!-- generated:source=.github/workflows/*.yml;Dockerfile.ci -->
+<!-- generated:source=.github/workflows/*.yml;Dockerfile -->
 | Secret | Required | Purpose | Rotação |
 |---|---|---|---|
 | `KEYSTORE_BASE64` | Yes | Keystore PKCS12 do fork (b64) | Só se comprometida; queima atualizações |
@@ -85,6 +85,22 @@ Cópia local dos valores: `~/keystores/omn-go-fork/omn-go-fork.env` (fora do rep
 - CI: `gh run list --workflow "Fork CI" --branch main --limit 1` → success.
 - Sync: run semanal `Fork Sync` success (up-to-date = 9s).
 - Release: 7 assets presentes. Observação ao vivo: `acompanha-ci.sh`.
+
+## Codemaps
+
+Os cinco mapas de `docs/CODEMAPS/` descrevem a arquitetura do fork
+(architecture, backend, data, dependencies, frontend). Cada um carrega no
+topo a linha `base <sha>` do commit em que foi conferido.
+
+Refresh (logo após a tag de cada release):
+
+```bash
+npx -y gitnexus@1.6.12 analyze --skip-agents-md
+```
+
+Conferir cada seção contra o tree real, corrigir o que o release moveu e
+subir o `base` para a SHA nova. A validação é de leitura e grep, nunca a
+presença no índice do GitNexus.
 
 ## Problemas conhecidos → fix
 | Sintoma | Causa | Fix |
